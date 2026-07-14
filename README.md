@@ -1,50 +1,55 @@
-# Welcome to your Expo app 👋
+# Build Pulse debugging exercise
 
-This is an [Expo](https://expo.dev) project created with [`create-expo-app`](https://www.npmjs.com/package/create-expo-app).
+Build Pulse is a small Expo app used by a mobile team to monitor recent EAS builds across Production and Preview channels.
 
-## Get started
+The dashboard has just shipped internally, and users have reported three problems:
 
-1. Install dependencies
+- Selecting **Preview** still shows Production builds.
+- Pulling to refresh duplicates the build list.
+- Pressing **Retry** updates the wrong rows.
+
+Your task is to reproduce the reported behavior, investigate the implementation, and fix as many issues as you can.
+
+## Getting started
+
+The project uses Expo SDK 54 and runs in Expo Go or the web.
+
+1. Install dependencies if needed:
 
    ```bash
-   npm install
+   bun install
    ```
 
-2. Start the app
+2. Start the development server:
 
    ```bash
-   npx expo start
+   bun start
    ```
 
-In the output, you'll find options to open the app in a
+3. Open the app in Expo Go, an iOS simulator, or an Android emulator.
 
-- [development build](https://docs.expo.dev/develop/development-builds/introduction/)
-- [Android emulator](https://docs.expo.dev/workflow/android-studio-emulator/)
-- [iOS simulator](https://docs.expo.dev/workflow/ios-simulator/)
-- [Expo Go](https://expo.dev/go), a limited sandbox for trying out app development with Expo
+The main dashboard is implemented in [`app/(tabs)/index.tsx`](app/(tabs)/index.tsx).
 
-You can start developing by editing the files inside the **app** directory. This project uses [file-based routing](https://docs.expo.dev/router/introduction).
+## During the exercise
 
-## Get a fresh project
+- Start by interacting with the app and reproducing the reports.
+- Talk through what you observe and how you narrow down each problem.
+- Make small, focused changes and check their behavior in the app.
+- Ask questions whenever requirements or expected behavior are unclear.
 
-When you're ready, run:
+You are not expected to redesign the screen, add dependencies, or produce production-ready code. It is fine if you do not fix every issue within the available time; clear reasoning and communication are more important than speed.
+
+## Useful commands
 
 ```bash
-npm run reset-project
+# Start Expo
+bun start
+
+# Check lint rules
+bun run lint
+
+# Check TypeScript
+bunx tsc --noEmit
 ```
 
-This command will move the starter code to the **app-example** directory and create a blank **app** directory where you can start developing.
-
-## Learn more
-
-To learn more about developing your project with Expo, look at the following resources:
-
-- [Expo documentation](https://docs.expo.dev/): Learn fundamentals, or go into advanced topics with our [guides](https://docs.expo.dev/guides).
-- [Learn Expo tutorial](https://docs.expo.dev/tutorial/introduction/): Follow a step-by-step tutorial where you'll create a project that runs on Android, iOS, and the web.
-
-## Join the community
-
-Join our community of developers creating universal apps.
-
-- [Expo on GitHub](https://github.com/expo/expo): View our open source platform and contribute.
-- [Discord community](https://chat.expo.dev): Chat with Expo users and ask questions.
+Good luck!
